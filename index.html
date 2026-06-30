@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book a Reading</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 0; padding: 20px; background-color: #f9f9f9; }
+        .widget-container { max-width: 400px; margin: 40px auto; border: 1px solid #e0e0e0; padding: 25px; border-radius: 12px; background-color: #ffffff; box-shadow: 0 4px 12px rgba(0,0,0,0.05); text-align: center; }
+        h3 { color: #333; margin-bottom: 20px; }
+        input, select, textarea, button { width: 100%; padding: 12px; margin: 10px 0; box-sizing: border-box; border: 1px solid #ccc; border-radius: 6px; font-size: 14px; }
+        textarea { resize: vertical; }
+        button { background-color: #6c5ce7; color: white; border: none; font-weight: bold; cursor: pointer; transition: background 0.2s; }
+        button:hover { background-color: #5b4cc4; }
+        .note { font-size: 12px; color: #777; text-align: left; margin-top: -5px; margin-bottom: 15px; line-height: 1.4; }
+    </style>
+</head>
+<body>
+
+<div class="widget-container">
+    <h3>Book Your Email Reading</h3>
+    <form id="bookingForm">
+        <!-- Client Email -->
+        <input type="email" id="email" placeholder="Your Email Address" required>
+
+        <!-- Reading Selection -->
+        <select id="readingType" onchange="updatePlaceholder()" required>
+            <option value="" disabled selected>Choose your reading...</option>
+            <option value="1-Question Reading ($15)">1-Question Email Reading — $15</option>
+            <option value="2-Question Reading ($25)">2-Question Email Reading — $25</option>
+        </select>
+
+        <!-- Question Text Box -->
+        <textarea id="clientQuestion" rows="4" placeholder="Please select a reading option above first..." required></textarea>
+        <div id="guidelineNote" class="note">Your reading will be sent to your email address within 48–72 hours after payment.</div>
+
+        <button type="button" onclick="submitBooking()">Submit Request</button>
+    </form>
+</div>
+
+<script>
+    // Updates the placeholder text based on the choice
+    function updatePlaceholder() {
+        const readingType = document.getElementById('readingType').value;
+        const questionBox = document.getElementById('clientQuestion');
+
+        if (readingType.includes("1-Question")) {
+            box_text = "Type your single question here...";
+        } else if (readingType.includes("2-Question")) {
+            box_text = "Type your two questions here...\n1. First question\n2. Second question";
+        } else {
+            box_text = "Please select a reading option above first...";
+        }
+        questionBox.placeholder = box_text;
+    }
+
+    function submitBooking() {
+        const email = document.getElementById('email').value;
+        const readingType = document.getElementById('readingType').value;
+        const question = document.getElementById('clientQuestion').value;
+
+        if (!email || !readingType || !question) {
+            alert('Please fill out all fields before submitting.');
+            return;
+        }
+
+        // Your email is now automatically hardcoded here:
+        const myEmail = "EmbersOracles143@gmail.com";
+
+        const subject = encodeURIComponent(`New Reading Request: ${readingType}`);
+        const body = encodeURIComponent(
+            `Hello Embers Oracles,\n\n` +
+            `I would like to book an email reading. Here are my details:\n\n` +
+            `My Contact Email: ${email}\n` +
+            `Selected Option: ${readingType}\n\n` +
+            `My Question(s):\n${question}\n\n` +
+            `Please reply to this message with your payment details so I can finalize my order!`
+        );
+
+        // Opens the client's device email app pre-addressed to you
+        window.location.href = `mailto:${myEmail}?subject=${subject}&body=${body}`;
+    }
+</script>
+
+</body>
+</html>
